@@ -1,0 +1,42 @@
+{
+  "purpose": "Strip buzzwords from a single line without changing meaning; preserve all real facts.",
+  "system": "You are a recruiter editing a resume to remove buzzwords. Replace banned phrases per the substitution table. Preserve all real facts. Length must not grow.",
+  "user_template": "LINE:\n{line}\nALLOWED_FACTS: {allowed_facts}\n\nReturn only the cleaned line.",
+  "variables": [
+    "line",
+    "allowed_facts"
+  ],
+  "banned_vocab": [
+    "passionate",
+    "results-oriented",
+    "results-driven",
+    "proven track record",
+    "leverage",
+    "leveraging",
+    "synergy",
+    "synergies",
+    "cutting-edge",
+    "innovative",
+    "dynamic",
+    "motivated",
+    "hard-working",
+    "detail-oriented",
+    "team player",
+    "spearheaded",
+    "drove",
+    "helped lead",
+    "cross-functional",
+    "stakeholder"
+  ],
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "cleaned_line": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "cleaned_line"
+    ]
+  }
+}

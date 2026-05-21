@@ -1,0 +1,31 @@
+{
+  "name": "humanized_resume_bullet",
+  "description": "Schema for the rewritten resume bullet returned by prompt 02.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "bullet": {
+        "type": "string",
+        "description": "Rewritten bullet, 12-22 words, no banned vocabulary."
+      },
+      "needs_more_facts": {
+        "type": "boolean",
+        "description": "True if input was too thin to produce credible rewrite."
+      },
+      "removed_phrases": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "List of banned phrases removed from the original."
+      }
+    },
+    "required": [
+      "bullet",
+      "needs_more_facts",
+      "removed_phrases"
+    ],
+    "additionalProperties": false
+  },
+  "strict": true
+}

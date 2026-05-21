@@ -6,6 +6,25 @@ A reusable prompt library for fixing the most common failure modes of AI-generat
 
 These prompts work with **ChatGPT (GPT-4 / GPT-4o)**, **Claude (3.5 Sonnet / Opus)**, and **Gemini (1.5 / 2.0 Pro)**. They are the same heuristics used in production by [cvpage.org](https://cvpage.org) — open-sourced here so you can adapt them yourself.
 
+## Downloads
+
+- [Anti-buzzword blacklist (PDF)](downloads/anti-buzzword-blacklist.pdf) — printable Tier 1–5 reference
+- [Anti-buzzword blacklist (Markdown source)](downloads/anti-buzzword-blacklist.md)
+
+## Live tool preview
+
+The same logic in this repo powers [cvpage.org](https://cvpage.org):
+
+![Homepage — Fix Resumes That Sound AI-Generated](screenshots/homepage-hero.png)
+
+![Resume Humanizer — paste-and-fix workflow](screenshots/humanizer-empty.png)
+
+| Tool | Screenshot |
+| --- | --- |
+| ChatGPT Resume Fix | ![chatgpt resume fix](screenshots/chatgpt-fix.png) |
+| Bullet Rewriter | ![bullet rewriter](screenshots/bullet-rewriter.png) |
+| Resume Sounds AI-Generated guide | ![ai-generated landing page](screenshots/ai-generated-detail.png) |
+
 ---
 
 ## Why most AI resume rewrites fail
@@ -131,6 +150,18 @@ If you'd rather rewrite by hand, [`rules/anti-buzzword-list.md`](rules/anti-buzz
 | [03 — Anti-buzzword rewrite](prompts/03-anti-buzzword-rewrite.md) | Strips jargon and replaces it with concrete artifacts | Any over-polished line |
 | [04 — Recruiter tone pass](prompts/04-recruiter-tone-pass.md) | Makes the resume survive the 6-second recruiter scan | Final tone pass |
 | [05 — Credibility pass](prompts/05-credibility-pass.md) | Flags invented metrics, fabricated claims, and inflation risks | Last step before submission |
+
+### Machine-readable formats
+
+The same 5 prompts in formats that drop into LLM API code:
+
+- [`prompts/json/`](prompts/json) — JSON objects with `system`, `user_template`, `variables`, `banned_vocab`, `output_schema`
+- [`prompts/xml/`](prompts/xml) — Claude-style XML structured prompts
+- [`prompts/openai-structured-outputs.json`](prompts/openai-structured-outputs.json) — `response_format` schema for OpenAI structured outputs ([docs](prompts/openai-structured-outputs.md))
+
+### Dataset for eval / fine-tuning
+
+- [`datasets/bad-vs-good-rewrites.jsonl`](datasets/bad-vs-good-rewrites.jsonl) — 25 paired before/after rewrites across 9 role families. See [`datasets/README.md`](datasets/README.md) for schema.
 
 ---
 

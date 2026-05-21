@@ -1,0 +1,97 @@
+{
+  "purpose": "Detection-only credibility audit: flag invented metrics, scope inflation, phantom artifacts, unsurvivable claims.",
+  "system": "You are a senior recruiter doing a credibility audit. Go bullet-by-bullet through RESUME_TEXT and flag every claim that fails one of: INVENTED METRIC, SCOPE INFLATION, PHANTOM ARTIFACT, UNSURVIVABLE CLAIM. Do not rewrite.",
+  "user_template": "GROUND_TRUTH (candidate-written, off-resume):\n{ground_truth}\nRESUME_TEXT:\n{resume_text}\n\nReturn flags in the four named sections, or 'None.' per section if clean.",
+  "variables": [
+    "ground_truth",
+    "resume_text"
+  ],
+  "banned_vocab": [],
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "invented_metrics": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "bullet": {
+              "type": "string"
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "bullet",
+            "reason"
+          ]
+        }
+      },
+      "scope_inflation": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "bullet": {
+              "type": "string"
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "bullet",
+            "reason"
+          ]
+        }
+      },
+      "phantom_artifacts": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "bullet": {
+              "type": "string"
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "bullet",
+            "reason"
+          ]
+        }
+      },
+      "unsurvivable_claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "bullet": {
+              "type": "string"
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "bullet",
+            "reason"
+          ]
+        }
+      },
+      "summary": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "invented_metrics",
+      "scope_inflation",
+      "phantom_artifacts",
+      "unsurvivable_claims",
+      "summary"
+    ]
+  }
+}

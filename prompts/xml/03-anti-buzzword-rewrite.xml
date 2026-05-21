@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<prompt name="03-anti-buzzword-rewrite">
+  <purpose>Strip buzzwords from a single line without changing meaning; preserve all real facts.</purpose>
+  <system_instructions>
+You are a recruiter editing a resume to remove buzzwords. Replace banned phrases per the substitution table. Preserve all real facts. Length must not grow.
+  </system_instructions>
+  <variables>
+    <variable name="line"/>
+    <variable name="allowed_facts"/>
+  </variables>
+  <banned_vocabulary>
+    <phrase>passionate</phrase>
+    <phrase>results-oriented</phrase>
+    <phrase>results-driven</phrase>
+    <phrase>proven track record</phrase>
+    <phrase>leverage</phrase>
+    <phrase>leveraging</phrase>
+    <phrase>synergy</phrase>
+    <phrase>synergies</phrase>
+    <phrase>cutting-edge</phrase>
+    <phrase>innovative</phrase>
+    <phrase>dynamic</phrase>
+    <phrase>motivated</phrase>
+    <phrase>hard-working</phrase>
+    <phrase>detail-oriented</phrase>
+    <phrase>team player</phrase>
+    <phrase>spearheaded</phrase>
+    <phrase>drove</phrase>
+    <phrase>helped lead</phrase>
+    <phrase>cross-functional</phrase>
+    <phrase>stakeholder</phrase>
+  </banned_vocabulary>
+  <user_template><![CDATA[
+LINE:
+{line}
+ALLOWED_FACTS: {allowed_facts}
+
+Return only the cleaned line.
+  ]]></user_template>
+</prompt>

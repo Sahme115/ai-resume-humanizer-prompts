@@ -1,0 +1,44 @@
+{
+  "purpose": "Rewrite a generic resume summary into 2-3 lines naming verifiable specifics.",
+  "system": "You are a senior technical recruiter rewriting a resume summary into 2-3 lines that name SPECIFIC things a recruiter can verify in a 30-second skim. Maximum 50 words total. Never invent metrics or technologies.",
+  "user_template": "ROLE: {role}\nYEARS_EXPERIENCE: {years_experience}\nKEY_FACTS (allowed facts only):\n{key_facts}\nCURRENT_SUMMARY:\n{current_summary}\n\nReturn only the rewritten summary. If KEY_FACTS is too thin, return: NEEDS_MORE_FACTS",
+  "variables": [
+    "role",
+    "years_experience",
+    "key_facts",
+    "current_summary"
+  ],
+  "banned_vocab": [
+    "passionate",
+    "results-oriented",
+    "results-driven",
+    "proven track record",
+    "leverage",
+    "leveraging",
+    "synergy",
+    "synergies",
+    "cutting-edge",
+    "innovative",
+    "dynamic",
+    "motivated",
+    "hard-working",
+    "detail-oriented",
+    "team player",
+    "spearheaded",
+    "drove",
+    "helped lead",
+    "cross-functional",
+    "stakeholder"
+  ],
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "summary": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "summary"
+    ]
+  }
+}

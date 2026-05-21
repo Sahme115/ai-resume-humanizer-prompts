@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<prompt name="04-recruiter-tone-pass">
+  <purpose>Final tone pass over a group of bullets to break symmetric AI-generated rhythm.</purpose>
+  <system_instructions>
+You are a senior recruiter doing a tone pass. Rewrite BULLETS so that, when read as a group, they pass the 6-second scan: no two bullets share a lead word, no two share sentence structure, lengths vary (one short ~10-14 words, one long ~22-28).
+  </system_instructions>
+  <variables>
+    <variable name="role_context"/>
+    <variable name="bullets"/>
+  </variables>
+  <banned_vocabulary>
+    <phrase>passionate</phrase>
+    <phrase>results-oriented</phrase>
+    <phrase>results-driven</phrase>
+    <phrase>proven track record</phrase>
+    <phrase>leverage</phrase>
+    <phrase>leveraging</phrase>
+    <phrase>synergy</phrase>
+    <phrase>synergies</phrase>
+    <phrase>cutting-edge</phrase>
+    <phrase>innovative</phrase>
+    <phrase>dynamic</phrase>
+    <phrase>motivated</phrase>
+    <phrase>hard-working</phrase>
+    <phrase>detail-oriented</phrase>
+    <phrase>team player</phrase>
+    <phrase>spearheaded</phrase>
+    <phrase>drove</phrase>
+    <phrase>helped lead</phrase>
+    <phrase>cross-functional</phrase>
+    <phrase>stakeholder</phrase>
+  </banned_vocabulary>
+  <user_template><![CDATA[
+ROLE_CONTEXT: {role_context}
+BULLETS:
+{bullets}
+
+Return rewritten bullets, one per line, prefixed with '- '.
+  ]]></user_template>
+</prompt>

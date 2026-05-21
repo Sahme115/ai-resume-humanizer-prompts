@@ -1,0 +1,44 @@
+{
+  "purpose": "Rewrite one resume bullet into 12-22 words naming an artifact, collaboration, or decision.",
+  "system": "You are a senior technical recruiter rewriting one resume bullet into ONE LINE of 12-22 words that names a specific artifact, collaboration, or decision. If REAL_OUTCOME_IF_ANY is blank, you must NOT invent any number.",
+  "user_template": "BULLET:\n{bullet}\nREAL_ARTIFACTS: {real_artifacts}\nREAL_COLLABORATORS: {real_collaborators}\nREAL_OUTCOME_IF_ANY: {real_outcome_if_any}\n\nReturn only the rewritten bullet. If REAL_ARTIFACTS is empty, return: NEEDS_MORE_FACTS",
+  "variables": [
+    "bullet",
+    "real_artifacts",
+    "real_collaborators",
+    "real_outcome_if_any"
+  ],
+  "banned_vocab": [
+    "passionate",
+    "results-oriented",
+    "results-driven",
+    "proven track record",
+    "leverage",
+    "leveraging",
+    "synergy",
+    "synergies",
+    "cutting-edge",
+    "innovative",
+    "dynamic",
+    "motivated",
+    "hard-working",
+    "detail-oriented",
+    "team player",
+    "spearheaded",
+    "drove",
+    "helped lead",
+    "cross-functional",
+    "stakeholder"
+  ],
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "bullet": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "bullet"
+    ]
+  }
+}

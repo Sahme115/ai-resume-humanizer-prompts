@@ -1,0 +1,45 @@
+{
+  "purpose": "Final tone pass over a group of bullets to break symmetric AI-generated rhythm.",
+  "system": "You are a senior recruiter doing a tone pass. Rewrite BULLETS so that, when read as a group, they pass the 6-second scan: no two bullets share a lead word, no two share sentence structure, lengths vary (one short ~10-14 words, one long ~22-28).",
+  "user_template": "ROLE_CONTEXT: {role_context}\nBULLETS:\n{bullets}\n\nReturn rewritten bullets, one per line, prefixed with '- '.",
+  "variables": [
+    "role_context",
+    "bullets"
+  ],
+  "banned_vocab": [
+    "passionate",
+    "results-oriented",
+    "results-driven",
+    "proven track record",
+    "leverage",
+    "leveraging",
+    "synergy",
+    "synergies",
+    "cutting-edge",
+    "innovative",
+    "dynamic",
+    "motivated",
+    "hard-working",
+    "detail-oriented",
+    "team player",
+    "spearheaded",
+    "drove",
+    "helped lead",
+    "cross-functional",
+    "stakeholder"
+  ],
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "bullets": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "required": [
+      "bullets"
+    ]
+  }
+}
